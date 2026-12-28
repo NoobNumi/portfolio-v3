@@ -35,7 +35,12 @@ cards), `Showcase.js` (the stepped cards with up/down buttons), `Projects.js`.
 
 ## Site address
 
-Link previews, the canonical URL, `robots.txt` and the sitemap use your public
-address. Set `NEXT_PUBLIC_SITE_URL` (for example `https://yourname.dev`) in your
-host's environment settings. On Vercel the production domain is used
-automatically when it isn't set. See `src/lib/site-url.js`.
+Link previews, the canonical URL, `robots.txt` and the sitemap use
+https://ninavillamin.com. To use a different address, set `NEXT_PUBLIC_SITE_URL`
+in your host's environment settings. See `src/lib/site-url.js`.
+
+## Analytics
+
+Vercel Web Analytics (`@vercel/analytics`) counts visitors and page views
+without cookies. It only reports from the Vercel deployment; the numbers are on
+the project's Analytics tab.

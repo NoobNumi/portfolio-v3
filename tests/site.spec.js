@@ -19,14 +19,19 @@ test.describe("Page health", () => {
   test("loads with no console errors or failed requests", async ({ page }) => {
     const errors = [];
     const failed = [];
-    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    // Vercel serves the analytics script only on its own hosting, so locally
+    // that one request is a 404. Any other error still fails the test.
+    const isAnalytics = (url) => url.includes("/_vercel/insights/");
+    page.on("console", (m) => {
+      if (m.type() === "error" && !isAnalytics(m.location().url)) errors.push(m.text());
+    });
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("requestfailed", (r) => {
       // a video request cut short when the hover ends is expected
-      if (!r.url().endsWith(".mp4")) failed.push(`${r.url()} — ${r.failure()?.errorText}`);
+      if (!r.url().endsWith(".mp4") && !isAnalytics(r.url())) failed.push(`${r.url()} — ${r.failure()?.errorText}`);
     });
     page.on("response", (r) => {
-      if (r.url().startsWith("http://localhost") && r.status() >= 400) failed.push(`${r.status()} ${r.url()}`);
+      if (r.url().startsWith("http://localhost") && r.status() >= 400 && !isAnalytics(r.url())) failed.push(`${r.status()} ${r.url()}`);
     });
 
     const res = await page.goto("/");
@@ -402,9 +407,16 @@ test.describe("Interactions", () => {
     expect((await request.get(icon ?? "/missing")).status()).toBe(200);
   });
 
-  test("link previews never point at the old ninv.me address", async ({ page }) => {
+  test("link previews use ninavillamin.com", async ({ page }) => {
     await page.goto("/");
     expect(await page.content()).not.toContain("ninv.me");
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/ninavillamin\.com\//);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /^https:\/\/ninavillamin\.com\/?$/);
+  });
+
+  test("Vercel Web Analytics is on the page", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator('script[src*="/_vercel/insights/script.js"]')).toHaveCount(1);
   });
 
   test("external links open safely in a new tab", async ({ page }) => {

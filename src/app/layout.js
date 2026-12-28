@@ -1,6 +1,7 @@
 import { Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { siteUrl } from "@/lib/site-url";
+import { Analytics } from "@vercel/analytics/next";
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -40,7 +41,10 @@ export default function RootLayout({ children }) {
           <style>{`[style*="opacity:0"],[style*="translateY(110%)"],[style*="scale(0)"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
