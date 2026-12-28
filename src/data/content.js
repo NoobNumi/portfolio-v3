@@ -8,7 +8,7 @@ export const site = {
   short: "Nin Villamin",
   calendly: "https://calendly.com/ningv",
   linkedin: "https://www.linkedin.com/in/ni%C3%B1a-gillian-villamin/",
-  cv: "https://drive.google.com/file/d/1Ynitl7Hv1ecG4-p0Xk4iY5nFY106BPf3/view?usp=sharing",
+  cv: "https://drive.google.com/file/d/1iDrKOd_Vcnj0Fk8irwkIbbwlvQOMTWzV/view?usp=sharing",
   availability: "Open for new opportunities",
   showAvailability: true,
 };
