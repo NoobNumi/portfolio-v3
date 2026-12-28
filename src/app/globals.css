@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Design tokens: change the look of the whole site here.
+   Each one becomes a Tailwind class, e.g. --color-ink → text-ink / bg-ink,
+   --radius-card → rounded-card, --shadow-panel → shadow-panel.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* The site's own breakpoints (phones / tablets / desktop) */
+  --breakpoint-sm: 720px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1000px;
+
+  --color-page: #ececee;
+  --color-panel: #f8f8f9;
+  --color-card: #ffffff;
+  --color-ink: #141414;
+  --color-ink-2: #3b3b42;
+  --color-muted: #55555c;
+  --color-subtle: #b4b4bb; /* secondary text on the dark contact panel */
+  --color-line: #ededf0;
+  --color-chip: #f2f2f4;
+
+  --color-bubble-a: #2563eb; /* blue speech bubble */
+  --color-bubble-b: #23794f; /* green speech bubble */
+  --color-accent: #9b2c1f; /* deep red: headline accent lines + red bubble */
+  --color-accent-soft: #ff8a73; /* accent on dark backgrounds */
+  --color-sun: #ffd84d; /* yellow card */
+  --color-logo-dot: #dbd34c; /* the dot in the "Nin." logo */
+
+  --color-blue-soft: #eef3ff;
+  --color-blue-ink: #1d4ed8;
+  --color-green-soft: #e8f5ee;
+  --color-green-ink: #1e6b45;
+  --color-yellow-soft: #fff4d6;
+  --color-yellow-ink: #7a5600;
+
+  /* Every card and panel uses rounded-card; things nested inside a card
+     (screenshots, row highlights, menu items) use rounded-inner. */
+  --radius-card: 24px;
+  --radius-inner: 18px;
+
+  --shadow-card: 0 20px 50px -30px rgba(20, 20, 30, 0.22);
+  --shadow-panel: inset 0 1px 0 #fff, 0 30px 60px -30px rgba(20, 20, 30, 0.18);
+  --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-float: float 4.5s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-ping-soft: ping-soft 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  --animate-modal-in: modal-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Uses `translate`, not `transform`, so it can sit on the same element
+     that motion animates with transforms. */
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes ping-soft {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(2.8); opacity: 0; }
+  }
+  @keyframes modal-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* next/font provides --font-inter (Inter Tight) */
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--color-ink); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-bubble-a); outline-offset: 3px; border-radius: 8px; }
+}
