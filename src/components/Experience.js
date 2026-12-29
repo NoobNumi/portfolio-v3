@@ -34,7 +34,7 @@ export default function Experience() {
         {experiences.map((e, i) => (
           <motion.div
             key={e.role + e.company}
-            className="flex flex-wrap gap-x-10 gap-y-3 rounded-inner border-b border-line px-4 py-7 sm:px-7 transition-colors duration-300 ease-soft last:border-b-0 hover:bg-[#f6f6f7]"
+            className="flex flex-wrap gap-x-10 gap-y-3 rounded-inner border-b border-line px-4 py-7 sm:px-7 transition-colors duration-300 ease-soft last:border-b-0 hover:bg-row-hover"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}

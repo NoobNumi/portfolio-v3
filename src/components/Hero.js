@@ -15,7 +15,7 @@ export default function Hero() {
       <div className="flex flex-col items-center px-5 pt-[130px] pb-[72px] text-center">
         {site.showAvailability && (
           <motion.span
-            className="status inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[14px] font-medium shadow-soft"
+            className="status inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 text-[14px] font-medium shadow-soft"
             initial={{ opacity: 0, y: 12, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.7, ease, delay: 0.1 }}
@@ -30,7 +30,7 @@ export default function Hero() {
             <span key={line} className="block">
               <SplitText
                 as="span"
-                className={i === hero.accentLine ? "text-accent" : undefined}
+                className={i === hero.accentLine ? "text-accent-text" : undefined}
                 text={line}
                 delay={0.15 + i * 0.15}
               />

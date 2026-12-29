@@ -14,7 +14,7 @@ export default function Home() {
     <SmoothScroll>
       <a
         href="#main"
-        className="sr-only z-[100] rounded-full bg-ink px-5 py-3 text-[15px] font-medium text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        className="sr-only z-[100] rounded-full bg-ink px-5 py-3 text-[15px] font-medium text-on-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
       >
         Skip to content
       </a>

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Dark mode is a class on <html> (set before first paint by the script in
+   layout.js), so a visitor's choice can override their system setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ─────────────────────────────────────────────────────────────
    Design tokens: change the look of the whole site here.
    Each one becomes a Tailwind class, e.g. --color-ink → text-ink / bg-ink,
@@ -14,16 +18,23 @@
   --color-page: #ececee;
   --color-panel: #f8f8f9;
   --color-card: #ffffff;
-  --color-ink: #141414;
+  --color-ink: #141414; /* main text; flips to light in dark mode */
+  --color-on-ink: #ffffff; /* text on an ink-coloured surface (dark buttons) */
+  --color-ink-hover: #2a2a30;
+  --color-night: #141414; /* surfaces that stay dark in both modes: contact panel, dark cards */
   --color-ink-2: #3b3b42;
   --color-muted: #55555c;
   --color-subtle: #b4b4bb; /* secondary text on the dark contact panel */
   --color-line: #ededf0;
   --color-chip: #f2f2f4;
+  --color-row-hover: #f6f6f7;
+  --color-soft-hover: #e2e2e5;
+  --color-media: #e8e8eb; /* placeholder behind screenshots */
 
   --color-bubble-a: #2563eb; /* blue speech bubble */
   --color-bubble-b: #23794f; /* green speech bubble */
-  --color-accent: #9b2c1f; /* deep red: headline accent lines + red bubble */
+  --color-accent: #9b2c1f; /* deep red: red bubble and red card */
+  --color-accent-text: #9b2c1f; /* accent headline lines; lighter in dark mode */
   --color-accent-soft: #ff8a73; /* accent on dark backgrounds */
   --color-sun: #ffd84d; /* yellow card */
   --color-logo-dot: #dbd34c; /* the dot in the "Nin." logo */
@@ -75,6 +86,38 @@
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
+/* Dark mode: the same tokens with dark values. Night surfaces lift slightly so
+   the contact panel and dark cards still stand out from the page. */
+@layer base {
+  .dark {
+    color-scheme: dark;
+    --color-page: #0d0d0f;
+    --color-panel: #151518;
+    --color-card: #1c1c20;
+    --color-ink: #ededf0;
+    --color-on-ink: #141414;
+    --color-ink-hover: #d4d4da;
+    --color-ink-2: #c4c4cc;
+    --color-muted: #9a9aa3;
+    --color-night: #222228;
+    --color-line: #2a2a30;
+    --color-chip: #26262b;
+    --color-row-hover: #232328;
+    --color-soft-hover: #2e2e34;
+    --color-media: #26262b;
+    --color-accent-text: #ff8a73;
+
+    --color-blue-soft: #17223d;
+    --color-blue-ink: #9dbcff;
+    --color-green-soft: #132a20;
+    --color-green-ink: #7dd3a8;
+    --color-yellow-soft: #2d250f;
+    --color-yellow-ink: #f0c95c;
+
+    /* Shadows are set per class in dark mode (see panel in ui.js). */
+  }
+}
+
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
   html.lenis, html.lenis body { height: auto; }
@@ -87,6 +130,6 @@
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
-  ::selection { background: var(--color-ink); color: #fff; }
+  ::selection { background: var(--color-ink); color: var(--color-on-ink); }
   :focus-visible { outline: 2px solid var(--color-bubble-a); outline-offset: 3px; border-radius: 8px; }
 }

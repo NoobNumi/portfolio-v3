@@ -11,7 +11,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative mt-28 overflow-hidden rounded-card bg-ink px-6 pt-24 pb-8 text-center text-white sm:px-10 sm:pt-[110px] sm:pb-9"
+      className="relative mt-28 overflow-hidden rounded-card bg-night px-6 pt-24 pb-8 text-center text-white sm:px-10 sm:pt-[110px] sm:pb-9"
     >
       <div className="relative mb-2 inline-block">
         <motion.div

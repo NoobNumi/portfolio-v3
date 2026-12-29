@@ -49,7 +49,7 @@ function ProjectCard({ project, featured = false, flip = false }) {
             </span>
           )}
           {project.privateRepo && (
-            <span className={cx(tag, "tag-private inline-flex items-center gap-1.5 bg-ink text-white")} title="The code lives in a private repository">
+            <span className={cx(tag, "tag-private inline-flex items-center gap-1.5 bg-ink text-on-ink")} title="The code lives in a private repository">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="4" y="11" width="16" height="10" rx="2" />
                 <path d="M8 11V7a4 4 0 0 1 8 0v4" />
@@ -128,7 +128,7 @@ function ProjectMedia({ project, onWatch }) {
       ref={ref}
       className={cx(
         // "media" and "playing" are hooks for the tests
-        "media group relative overflow-hidden rounded-inner bg-[#e8e8eb] lg:flex-[1.6_1_0] [@media(hover:hover)]:cursor-none",
+        "media group relative overflow-hidden rounded-inner bg-media lg:flex-[1.6_1_0] [@media(hover:hover)]:cursor-none",
         // recordings are 16:9, so they get a 16:9 frame and nothing is cropped
         project.video ? "aspect-video" : "aspect-[16/10]",
         active && "playing"
@@ -191,7 +191,7 @@ function ProjectMedia({ project, onWatch }) {
       <AnimatePresence>
         {active && (
           <motion.span
-            className="media-cursor pointer-events-none absolute top-0 left-0 z-[2] -mt-[42px] -ml-[42px] hidden size-[84px] items-center justify-center rounded-full bg-ink text-[13px] font-medium text-white [@media(hover:hover)]:flex"
+            className="media-cursor pointer-events-none absolute top-0 left-0 z-[2] -mt-[42px] -ml-[42px] hidden size-[84px] items-center justify-center rounded-full bg-night text-[13px] font-medium text-white [@media(hover:hover)]:flex"
             style={{ x, y }}
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
@@ -231,7 +231,7 @@ function VideoModal({ project, onClose }) {
   return (
     <dialog
       ref={ref}
-      className="video-modal m-auto max-h-[calc(100dvh-24px)] w-[min(1120px,calc(100vw-24px))] max-w-none cursor-auto overflow-hidden rounded-card border-0 bg-[#111114] p-0 text-white backdrop:bg-[rgba(10,10,14,0.75)] backdrop:backdrop-blur-[6px] open:animate-modal-in motion-reduce:open:animate-none"
+      className="video-modal m-auto max-h-[calc(100dvh-24px)] w-[min(1120px,calc(100vw-24px))] max-w-none cursor-auto overflow-hidden rounded-card border-0 bg-[#111114] p-0 text-white dark:ring-1 dark:ring-white/10 backdrop:bg-[rgba(10,10,14,0.75)] backdrop:backdrop-blur-[6px] open:animate-modal-in motion-reduce:open:animate-none"
       aria-label={`${project.name} demo`}
       data-lenis-prevent
       // The close event arrives a moment later. In development React mounts

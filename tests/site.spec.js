@@ -519,3 +519,49 @@ test.describe("Accessibility", () => {
     expect(marquee).toBe("none");
   });
 });
+
+test.describe("Dark mode", () => {
+  const isDark = (page) => page.evaluate(() => document.documentElement.classList.contains("dark"));
+
+  test("follows the device setting when nothing was chosen", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/");
+    expect(await isDark(page)).toBe(true);
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.reload();
+    expect(await isDark(page)).toBe(false);
+  });
+
+  test("the switch flips the theme and the choice survives a reload", async ({ page, isMobile }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    if (isMobile) await page.locator(".menu-btn").click();
+    const toggle = page.locator(isMobile ? "#mobile-menu .theme-toggle" : "header .theme-toggle:not(#mobile-menu *)").first();
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await toggle.click();
+    expect(await isDark(page)).toBe(true);
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(bg).toBe("rgb(13, 13, 15)");
+    // the phone browser's bar follows the theme
+    await expect(page.locator('meta[name="theme-color"]')).toHaveCount(1);
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#0d0d0f");
+
+    // a saved choice wins over the device setting
+    await page.reload();
+    expect(await isDark(page)).toBe(true);
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#0d0d0f");
+  });
+
+  test("no serious or critical accessibility issues in dark mode", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
+    await page.goto("/");
+    await scrollThrough(page);
+    expect(await isDark(page)).toBe(true);
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    const serious = results.violations.filter((v) => ["serious", "critical"].includes(v.impact ?? ""));
+    const summary = serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) → ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(", ")}`);
+    expect(summary, summary.join("\n")).toEqual([]);
+  });
+});

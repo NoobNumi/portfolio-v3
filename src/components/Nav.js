@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "motion/react";
 import { nav, site, socials } from "@/data/content";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
+import ThemeToggle from "./ThemeToggle";
 import { btnDark, btnSm, cx, iconBtn } from "./ui";
 
 const menuLine = "block h-0.5 w-4 rounded-[2px] bg-current transition-transform duration-300 ease-soft";
@@ -62,7 +63,7 @@ export default function Nav() {
       <header
         className={cx(
           "nav pointer-events-auto flex w-full items-center justify-between gap-4 rounded-full py-2.5 pr-2.5 pl-[22px] transition-[background-color,box-shadow,backdrop-filter] duration-[400ms] ease-soft",
-          (scrolled || open) && "bg-[rgba(248,248,249,0.78)] shadow-[0_8px_30px_-12px_rgba(20,20,30,0.2)] backdrop-blur-[14px] backdrop-saturate-[1.4]"
+          (scrolled || open) && "bg-panel/80 shadow-[0_8px_30px_-12px_rgba(20,20,30,0.2)] backdrop-blur-[14px] backdrop-saturate-[1.4]"
         )}
       >
         <a href="#top" className="inline-flex items-baseline text-[24px] leading-none font-bold tracking-[-0.04em]" aria-label={`${site.short}, back to top`}>
@@ -75,7 +76,7 @@ export default function Nav() {
               {hovered === item.href && (
                 <motion.span
                   layoutId="nav-hover"
-                  className="absolute inset-0 -z-10 rounded-full bg-white"
+                  className="absolute inset-0 -z-10 rounded-full bg-card"
                   transition={{ type: "spring", stiffness: 400, damping: 32 }}
                 />
               )}
@@ -85,10 +86,11 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a className={cx(iconBtn, "hidden bg-white shadow-soft md:inline-flex")} href={github.href} aria-label="GitHub" target="_blank" rel="noreferrer">
+          <ThemeToggle className="hidden bg-card shadow-soft md:inline-flex" />
+          <a className={cx(iconBtn, "hidden bg-card shadow-soft md:inline-flex")} href={github.href} aria-label="GitHub" target="_blank" rel="noreferrer">
             <GitHubIcon />
           </a>
-          <a className={cx(iconBtn, "hidden bg-white shadow-soft md:inline-flex")} href={linkedin.href} aria-label="LinkedIn" target="_blank" rel="noreferrer">
+          <a className={cx(iconBtn, "hidden bg-card shadow-soft md:inline-flex")} href={linkedin.href} aria-label="LinkedIn" target="_blank" rel="noreferrer">
             <LinkedInIcon />
           </a>
           <a className={cx(btnSm, btnDark)} href={site.cv} target="_blank" rel="noreferrer">
@@ -97,7 +99,7 @@ export default function Nav() {
           <button
             ref={menuBtnRef}
             type="button"
-            className="menu-btn relative inline-flex size-11 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-full bg-white p-0 text-ink shadow-soft md:hidden"
+            className="menu-btn relative inline-flex size-11 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-full bg-card p-0 text-ink shadow-soft md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -113,7 +115,7 @@ export default function Nav() {
         {open && (
           <motion.nav
             id="mobile-menu"
-            className="pointer-events-auto origin-top-right rounded-card bg-white p-2.5 shadow-[0_18px_50px_-16px_rgba(20,20,30,0.35)] md:hidden"
+            className="pointer-events-auto origin-top-right rounded-card bg-card p-2.5 shadow-[0_18px_50px_-16px_rgba(20,20,30,0.35)] md:hidden"
             aria-label="Menu"
             initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -139,13 +141,15 @@ export default function Nav() {
                 </motion.li>
               ))}
             </ul>
-            <div className="mt-1.5 flex gap-2 border-t border-[#ececef] px-4 pt-3 pb-2">
+            <div className="mt-1.5 flex gap-2 border-t border-line px-4 pt-3 pb-2">
               <a className={cx(iconBtn, "inline-flex bg-chip")} href={github.href} aria-label="GitHub" target="_blank" rel="noreferrer">
                 <GitHubIcon />
               </a>
               <a className={cx(iconBtn, "inline-flex bg-chip")} href={linkedin.href} aria-label="LinkedIn" target="_blank" rel="noreferrer">
                 <LinkedInIcon />
               </a>
+              {/* The phone bar has no room for it, so the switch lives here */}
+              <ThemeToggle className="ml-auto inline-flex bg-chip" />
             </div>
           </motion.nav>
         )}

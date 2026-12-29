@@ -22,7 +22,7 @@ export default function Marquee() {
             aria-hidden="true"
           >
             {loop.map((s, i) => (
-              <span key={i} className="rounded-full bg-white px-5 py-3 text-[15px] font-medium whitespace-nowrap shadow-[0_1px_2px_rgba(0,0,0,0.06)]">{s}</span>
+              <span key={i} className="rounded-full bg-card px-5 py-3 text-[15px] font-medium whitespace-nowrap shadow-[0_1px_2px_rgba(0,0,0,0.06)]">{s}</span>
             ))}
           </div>
         );

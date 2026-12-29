@@ -66,7 +66,7 @@ export default function Showcase() {
               text={line}
               inView
               delay={i * 0.12}
-              className={cx("block", i === showcase.accentLine && "text-accent")}
+              className={cx("block", i === showcase.accentLine && "text-accent-text")}
             />
           ))}
         </h2>

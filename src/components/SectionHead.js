@@ -12,7 +12,7 @@ export default function SectionHead({ eyebrow, title, accent, text }) {
         <Reveal y={12}><span className={eyebrowClass}>{eyebrow}</span></Reveal>
         <h2 className={cx(h2, "mt-3.5")}>
           <SplitText as="span" text={title} inView className="block" />
-          {accent && <SplitText as="span" text={accent} inView delay={0.12} className="block text-accent" />}
+          {accent && <SplitText as="span" text={accent} inView delay={0.12} className="block text-accent-text" />}
         </h2>
       </div>
       {text && (
