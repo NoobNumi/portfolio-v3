@@ -62,11 +62,11 @@ export default function Nav() {
       <div className="pointer-events-none flex w-full max-w-[1328px] flex-col gap-2" ref={stackRef}>
       <header
         className={cx(
-          "nav pointer-events-auto flex w-full items-center justify-between gap-4 rounded-full py-2.5 pr-2.5 pl-[22px] transition-[background-color,box-shadow,backdrop-filter] duration-[400ms] ease-soft",
+          "nav pointer-events-auto flex w-full items-center justify-between gap-4 md:grid md:grid-cols-[1fr_auto_1fr] rounded-full py-2.5 pr-2.5 pl-[22px] md:pl-2.5 transition-[background-color,box-shadow,backdrop-filter] duration-[400ms] ease-soft",
           (scrolled || open) && "bg-panel/80 shadow-[0_8px_30px_-12px_rgba(20,20,30,0.2)] backdrop-blur-[14px] backdrop-saturate-[1.4]"
         )}
       >
-        <a href="#top" className="inline-flex items-baseline text-[24px] leading-none font-bold tracking-[-0.04em]" aria-label={`${site.short}, back to top`}>
+        <a href="#top" className="inline-flex justify-self-start items-baseline md:ml-3 text-[24px] leading-none font-bold tracking-[-0.04em]" aria-label={`${site.short}, back to top`}>
           Nin<span className="text-logo-dot">.</span>
         </a>
 
@@ -85,7 +85,7 @@ export default function Nav() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-self-end gap-2">
           <ThemeToggle className="hidden bg-card shadow-soft md:inline-flex" />
           <a className={cx(iconBtn, "hidden bg-card shadow-soft md:inline-flex")} href={github.href} aria-label="GitHub" target="_blank" rel="noreferrer">
             <GitHubIcon />

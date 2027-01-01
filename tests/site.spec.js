@@ -213,6 +213,14 @@ test.describe("Interactions", () => {
     await expect(page.locator(".nav")).toBeInViewport();
   });
 
+  test("nav links sit in the centre of the bar on desktop", async ({ page, isMobile }) => {
+    test.skip(isMobile, "phones use the menu instead");
+    await page.goto("/");
+    const bar = await page.locator("header.nav").boundingBox();
+    const links = await page.locator(".nav-links").boundingBox();
+    expect(Math.abs(links.x + links.width / 2 - (bar.x + bar.width / 2))).toBeLessThan(2);
+  });
+
   test("menu button is hidden on desktop", async ({ page, isMobile }) => {
     test.skip(isMobile, "desktop only");
     await page.goto("/");
