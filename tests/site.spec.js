@@ -98,8 +98,10 @@ test.describe("Content", () => {
       await expect(stair.locator(`a[href="https://www.coursera.org/account/accomplishments/verify/${id}"]`)).toHaveText(/Show credential/);
     }
     for (const role of ["Frontend Developer", "Web Developer", "Associate Software Engineer", "Digital Artist"]) {
-      await expect(page.locator(".exp-role strong", { hasText: new RegExp(`^${role}$`) })).toBeVisible();
+      await expect(page.locator(".exp-role strong", { hasText: new RegExp(`^${role}$`) }).first()).toBeVisible();
     }
+    // Channext and Topp Creek are both front end roles
+    await expect(page.locator(".exp-role strong", { hasText: /^Frontend Developer$/ })).toHaveCount(2);
   });
 
   test("photo shows in the contact section, not in the card stacks", async ({ page }) => {

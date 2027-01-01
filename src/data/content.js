@@ -8,7 +8,7 @@ export const site = {
   short: "Nin Villamin",
   calendly: "https://calendly.com/ningv",
   linkedin: "https://www.linkedin.com/in/ni%C3%B1a-gillian-villamin/",
-  cv: "https://drive.google.com/file/d/1BAwbuy-rMZs9Wsq7y4E8m1rN2axiqQUn/view?usp=sharing",
+  cv: "https://drive.google.com/file/d/1kXRqDPo9X3EOgQnxBTEGh2fyxGRaNedU/view?usp=sharing",
   availability: "Open for new opportunities",
   showAvailability: true,
 };
@@ -196,7 +196,7 @@ export const experiences = [
   },
   {
     when: "Feb 2025 — Apr 2025",
-    role: "Full Stack Developer",
+    role: "Frontend Developer",
     company: "Topp Creek Sales LLC",
     type: "Part time",
     tools: "Next.js",
